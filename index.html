@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nass Day Map</title>
+<meta name="apple-mobile-web-app-title" content="Nass Day Map">
+<meta name="theme-color" content="#6cace4">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#6cace4;color:#fff;
+       font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
+  img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(0,35,80,.3)}
+  a{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:12px;background:#c8102e;color:#fff;
+    font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="">
+  <p>Opening Nass Day Map…</p>
+  <a id="go" href="https://claude.ai/artifact/LU7omAn3hdHDMsKbbTkomX">Open Day Map</a>
+</main>
+<script>
+  // Go straight to Day Map on claude.ai.
+  setTimeout(function(){ location.replace(document.getElementById('go').href); }, 150);
+</script>
+</body>
+</html>
