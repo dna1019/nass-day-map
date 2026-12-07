@@ -20,12 +20,20 @@
 <body>
 <main>
   <img src="icon-512.png" alt="">
-  <p>Opening Nass Day Map…</p>
+  <p id="msg">Tap <b>Share</b> → <b>Add to Home Screen</b><br>to put Nass Day Map on your phone.</p>
   <a id="go" href="https://claude.ai/artifact/LU7omAn3hdHDMsKbbTkomX">Open Day Map</a>
 </main>
 <script>
-  // Go straight to Day Map on claude.ai.
-  setTimeout(function(){ location.replace(document.getElementById('go').href); }, 150);
+  // Opened from the home-screen icon (address ends in #go): jump straight to Day Map.
+  // Opened any other way: stay here, and mark the address with #go so the
+  // home-screen shortcut you add from this screen jumps straight through.
+  var go = document.getElementById('go').href;
+  if (location.hash === '#go') {
+    document.getElementById('msg').textContent = 'Opening Nass Day Map…';
+    location.replace(go);
+  } else {
+    history.replaceState(null, '', location.pathname + '#go');
+  }
 </script>
 </body>
 </html>
